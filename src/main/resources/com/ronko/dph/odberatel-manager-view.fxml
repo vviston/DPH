@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox spacing="15" prefWidth="500" prefHeight="420"
+      xmlns:fx="http://javafx.com/fxml/1"
+      xmlns="http://javafx.com/javafx/21"
+      fx:controller="com.ronko.dph.controller.OdberatelManagerController"
+      style="-fx-background-color: #f5f5f5;">
+    <padding>
+        <Insets top="15" right="15" bottom="15" left="15"/>
+    </padding>
+
+    <Label text="Správa odběratelů" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <!-- Table -->
+    <TableView fx:id="table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="nameColumn" text="Název" prefWidth="250"/>
+            <TableColumn fx:id="dicColumn" text="DIČ" prefWidth="180"/>
+        </columns>
+        <placeholder>
+            <Label text="Žádní odběratelé. Přidejte prvního níže."/>
+        </placeholder>
+    </TableView>
+
+    <!-- Form -->
+    <TitledPane text="Přidat / upravit odběratele" collapsible="false">
+        <GridPane hgap="10" vgap="8">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <Label text="Název *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="nameField" promptText="např. DevCors s.r.o."
+                       GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+            <Label text="DIČ *" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="dicField" promptText="např. CZ12345678"
+                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+            <columnConstraints>
+                <ColumnConstraints minWidth="80" prefWidth="80"/>
+                <ColumnConstraints minWidth="200" prefWidth="300" hgrow="ALWAYS"/>
+            </columnConstraints>
+        </GridPane>
+    </TitledPane>
+
+    <!-- Buttons row -->
+    <HBox spacing="8" alignment="CENTER_LEFT">
+        <Button fx:id="saveBtn" text="Přidat" onAction="#onSave"
+                style="-fx-background-color: #1976d2; -fx-text-fill: white;"/>
+        <Button fx:id="deleteBtn" text="Smazat vybraného" onAction="#onDelete"
+                style="-fx-background-color: #d32f2f; -fx-text-fill: white;"/>
+        <Button fx:id="clearBtn" text="Zrušit výběr" onAction="#onClear"/>
+        <Label fx:id="statusLabel" style="-fx-text-fill: #388e3c;"/>
+    </HBox>
+
+    <Separator/>
+
+    <HBox alignment="CENTER_RIGHT">
+        <Button text="Zavřít" onAction="#onClose"
+                style="-fx-background-color: #616161; -fx-text-fill: white;"/>
+    </HBox>
+</VBox>

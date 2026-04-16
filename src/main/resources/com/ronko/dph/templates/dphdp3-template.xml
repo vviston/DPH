@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Pisemnost nazevSW="DPH Application">
+  <DPHDP3 verzePis="01.02.16">
+    <VetaD dokument="DP3" k_uladis="DPH" dapdph_forma="{{DAPDPH_FORMA}}" typ_platce="{{TYP_PLATCE}}" trans="{{TRANS}}" c_okec="{{C_OKEC}}" d_poddp="{{D_PODDP}}" rok="{{ROK}}" mesic="{{MESIC}}"/>
+    <VetaP c_pracufo="{{C_PRACUFO}}" c_ufo="{{C_UFO}}" dic="{{DIC}}" email="{{EMAIL}}" c_telef="{{C_TELEF}}" ulice="{{ULICE}}" naz_obce="{{NAZ_OBCE}}" psc="{{PSC}}" stat="{{STAT}}" c_pop="{{C_POP}}"{{#IF_C_ORIENT}} c_orient="{{C_ORIENT}}"{{/IF_C_ORIENT}} jmeno="{{JMENO}}" prijmeni="{{PRIJMENI}}" titul="{{TITUL}}" typ_ds="F"/>
+    <Veta1 obrat23="{{OBRAT_23}}" dan23="{{DAN_23}}" obrat5="{{OBRAT_5}}" dan5="{{DAN_5}}" p_sl23_e="{{P_SL23_E}}" dan_psl23_e="{{DAN_PSL23_E}}" p_sl5_e="{{P_SL5_E}}" dan_psl5_e="{{DAN_PSL5_E}}" p_sl23_z="{{P_SL23_Z}}" dan_psl23_z="{{DAN_PSL23_Z}}" p_sl5_z="{{P_SL5_Z}}" dan_psl5_z="{{DAN_PSL5_Z}}" rez_pren23="{{REZ_PREN23}}" dan_rpren23="{{DAN_RPREN23}}" rez_pren5="{{REZ_PREN5}}" dan_rpren5="{{DAN_RPREN5}}"/>
+    <Veta2 pln_sluzby="{{PLN_SLUZBY}}" pln_rez_pren="{{PLN_REZ_PREN}}" pln_zaslani="{{PLN_ZASLANI}}" pln_ost="{{PLN_OST}}"/>
+    <Veta4 pln23="{{ODP_PLN23}}" odp_tuz23_nar="{{ODP_TUZ23_NAR}}" pln5="{{ODP_PLN5}}" odp_tuz5_nar="{{ODP_TUZ5_NAR}}" nar_zdp23="{{NAR_ZDP23}}" od_zdp23="{{OD_ZDP23}}" nar_zdp5="{{NAR_ZDP5}}" od_zdp5="{{OD_ZDP5}}" odp_sum_kr="{{ODP_SUM_KR}}" odp_sum_nar="{{ODP_SUM_NAR}}"/>
+    <Veta6 dano="{{DANO}}" dano_no="{{DANO_NO}}" dano_da="{{DANO_DA}}" dan_zocelk="{{DAN_ZOCELK}}" odp_zocelk="{{ODP_ZOCELK}}"/>
+  </DPHDP3>
+</Pisemnost>

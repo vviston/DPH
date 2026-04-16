@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21"
+            fx:controller="com.ronko.dph.controller.MainController"
+            prefWidth="900" prefHeight="700">
+
+    <!-- Top Navigation Bar -->
+    <top>
+        <VBox style="-fx-background-color: #f0f0f0; -fx-border-color: #ddd; -fx-border-width: 0 0 1 0;">
+            <HBox alignment="CENTER_LEFT" spacing="0">
+                <padding>
+                    <Insets bottom="5" left="10" right="10" top="5"/>
+                </padding>
+
+                <Label text="DPH Podání" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1976d2;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <HBox fx:id="navigationPane" spacing="5">
+                    <Button fx:id="submissionButton" text="Nové podání" onAction="#showSubmission"
+                            style="-fx-background-color: #1976d2; -fx-text-fill: white; -fx-font-size: 14px; -fx-padding: 10 20; -fx-cursor: hand;"/>
+                    <Button fx:id="historyButton" text="Přehled podání" onAction="#showHistory"
+                            style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-padding: 10 20; -fx-cursor: hand;"/>
+                    <Button fx:id="settingsButton" text="Nastavení" onAction="#showSettings"
+                            style="-fx-background-color: transparent; -fx-text-fill: #333; -fx-font-size: 14px; -fx-padding: 10 20; -fx-cursor: hand;"/>
+                </HBox>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- Main Content Area -->
+    <center>
+        <StackPane fx:id="contentArea" style="-fx-background-color: #f5f5f5;"/>
+    </center>
+
+    <!-- Footer -->
+    <bottom>
+        <HBox alignment="CENTER" style="-fx-background-color: #f0f0f0; -fx-border-color: #ddd; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets bottom="8" left="10" right="10" top="8"/>
+            </padding>
+            <Label text="DPH Podání © 2024" style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+        </HBox>
+    </bottom>
+</BorderPane>

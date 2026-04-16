@@ -1,0 +1,405 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<ScrollPane fitToWidth="true" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/21"
+            fx:controller="com.ronko.dph.controller.SettingsController">
+    <VBox spacing="20" style="-fx-background-color: #f5f5f5;">
+        <padding>
+            <Insets bottom="20" left="20" right="20" top="20"/>
+        </padding>
+
+        <Label text="Nastavení" style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+        <!-- Personal Data Section -->
+        <TitledPane text="Osobní údaje" expanded="true" collapsible="false">
+            <GridPane hgap="10" vgap="10">
+                <padding>
+                    <Insets bottom="10" left="10" right="10" top="10"/>
+                </padding>
+
+                <Label text="DIČ *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="dicField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Jméno *" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="jmenoField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Příjmení *" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <TextField fx:id="prijmeniField" GridPane.columnIndex="3" GridPane.rowIndex="1"/>
+
+                <Label text="Titul" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="titulField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="Email *" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="emailField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <Label text="Telefon *" GridPane.columnIndex="2" GridPane.rowIndex="3"/>
+                <TextField fx:id="cTelefField" GridPane.columnIndex="3" GridPane.rowIndex="3"/>
+
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100" prefWidth="100"/>
+                    <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="100" prefWidth="100"/>
+                    <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                </columnConstraints>
+            </GridPane>
+        </TitledPane>
+
+        <!-- Address Section -->
+        <TitledPane text="Adresa" expanded="true" collapsible="false">
+            <GridPane hgap="10" vgap="10">
+                <padding>
+                    <Insets bottom="10" left="10" right="10" top="10"/>
+                </padding>
+
+                <Label text="Ulice *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="uliceField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Č. popisné *" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <TextField fx:id="cPopField" GridPane.columnIndex="3" GridPane.rowIndex="0"/>
+
+                <Label text="Č. orientační" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="cOrientField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                <Label text="Obec *" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="nazObceField" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+
+                <Label text="PSČ *" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <TextField fx:id="pscField" GridPane.columnIndex="3" GridPane.rowIndex="2"/>
+
+                <Label text="Stát" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                <TextField fx:id="statField" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                <columnConstraints>
+                    <ColumnConstraints minWidth="100" prefWidth="100"/>
+                    <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="100" prefWidth="100"/>
+                    <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                </columnConstraints>
+            </GridPane>
+        </TitledPane>
+
+        <!-- Tax Office Section -->
+        <TitledPane text="Finanční úřad" expanded="true" collapsible="false">
+            <VBox spacing="10">
+                <padding>
+                    <Insets bottom="10" left="10" right="10" top="10"/>
+                </padding>
+
+                <GridPane hgap="10" vgap="10">
+                    <Label text="Finanční úřad *" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <ComboBox fx:id="financialOfficeCombo" GridPane.columnIndex="1" GridPane.rowIndex="0" GridPane.columnSpan="3" prefWidth="500">
+                        <tooltip>
+                            <Tooltip text="Vyberte příslušný finanční úřad podle Vašeho sídla"/>
+                        </tooltip>
+                    </ComboBox>
+
+                    <Label text="Územní pracoviště *" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="workplaceCombo" GridPane.columnIndex="1" GridPane.rowIndex="1" GridPane.columnSpan="3" prefWidth="500">
+                        <tooltip>
+                            <Tooltip text="Vyberte územní pracoviště (automaticky se načte podle vybraného FÚ)"/>
+                        </tooltip>
+                    </ComboBox>
+
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="180" prefWidth="180"/>
+                        <ColumnConstraints minWidth="150" prefWidth="150" hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="200" prefWidth="200"/>
+                        <ColumnConstraints minWidth="150" prefWidth="150" hgrow="ALWAYS"/>
+                    </columnConstraints>
+                </GridPane>
+
+                <Label text="Kódy finančního úřadu (c_ufo) a územního pracoviště (c_pracufo) se automaticky vyplní podle výběru"
+                       style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+            </VBox>
+        </TitledPane>
+
+        <!-- Document Settings Section -->
+        <TitledPane text="Nastavení dokumentu" expanded="true" collapsible="false">
+            <VBox spacing="10">
+                <padding>
+                    <Insets bottom="10" left="10" right="10" top="10"/>
+                </padding>
+
+                <VBox spacing="5" style="-fx-background-color: #fff9c4; -fx-padding: 10; -fx-background-radius: 5;">
+                    <Label text="⚠️ Důležité: Upravujte s opatrností" style="-fx-font-weight: bold; -fx-text-fill: #f57c00;"/>
+                    <Label text="Tyto hodnoty jsou přednastaveny podle standardních požadavků finanční správy." wrapText="true" style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+                </VBox>
+
+                <GridPane hgap="10" vgap="10">
+                    <Label text="OKEC (c_okec)" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                    <TextField fx:id="cOkecField" GridPane.columnIndex="1" GridPane.rowIndex="0">
+                        <tooltip>
+                            <Tooltip text="Kód ekonomické činnosti podle klasifikace OKEC&#10;Příklady: 620100 (programování), 471900 (maloobchod), 432100 (elektrikář)&#10;Nezaměňovat s kódem pracoviště - vyplňte podle své činnosti"/>
+                        </tooltip>
+                    </TextField>
+
+                    <Label text="Typ plátce" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                    <ComboBox fx:id="typPlatceCombo" GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="200">
+                        <tooltip>
+                            <Tooltip text="P = Plátce DPH&#10;N = Neplátce DPH (identifikovaná osoba)"/>
+                        </tooltip>
+                    </ComboBox>
+
+                    <Label text="Transakce" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="transCombo" GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="200">
+                        <tooltip>
+                            <Tooltip text="A = Automatická transakce (běžné podání)&#10;N = Není automatická transakce"/>
+                        </tooltip>
+                    </ComboBox>
+
+                    <Label text="Forma DP DPH" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                    <ComboBox fx:id="dapdphFormaCombo" GridPane.columnIndex="3" GridPane.rowIndex="1" prefWidth="200">
+                        <tooltip>
+                            <Tooltip text="Forma podání daňového přiznání k DPH:&#10;B = Běžné podání&#10;E = Elektronické podání&#10;R = Rozšířené podání"/>
+                        </tooltip>
+                    </ComboBox>
+
+                    <Label text="Forma KH DPH" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <ComboBox fx:id="khdphFormaCombo" GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="200">
+                        <tooltip>
+                            <Tooltip text="Forma podání kontrolního hlášení k DPH:&#10;B = Běžné podání&#10;E = Elektronické podání&#10;R = Rozšířené podání"/>
+                        </tooltip>
+                    </ComboBox>
+
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="120" prefWidth="120"/>
+                        <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="120" prefWidth="120"/>
+                        <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                    </columnConstraints>
+                </GridPane>
+
+                <!-- Legend -->
+                <TitledPane text="📖 Legenda hodnot" expanded="false" collapsible="true">
+                    <VBox spacing="8" style="-fx-padding: 10;">
+                        <Label text="Typ plátce:" style="-fx-font-weight: bold;"/>
+                        <Label text="  • P = Plátce DPH (běžný plátce)" style="-fx-font-family: monospace;"/>
+                        <Label text="  • N = Neplátce DPH (identifikovaná osoba)" style="-fx-font-family: monospace;"/>
+
+                        <Label text="Transakce:" style="-fx-font-weight: bold;"/>
+                        <Label text="  • A = Automatická transakce (standardní)" style="-fx-font-family: monospace;"/>
+                        <Label text="  • N = Není automatická transakce" style="-fx-font-family: monospace;"/>
+
+                        <Label text="Forma DP DPH (Daňové přiznání):" style="-fx-font-weight: bold;"/>
+                        <Label text="  • B = Běžné podání" style="-fx-font-family: monospace;"/>
+                        <Label text="  • E = Elektronické podání" style="-fx-font-family: monospace;"/>
+                        <Label text="  • R = Rozšířené podání" style="-fx-font-family: monospace;"/>
+
+                        <Label text="Forma KH DPH (Kontrolní hlášení):" style="-fx-font-weight: bold;"/>
+                        <Label text="  • B = Běžné podání" style="-fx-font-family: monospace;"/>
+                        <Label text="  • E = Elektronické podání" style="-fx-font-family: monospace;"/>
+                        <Label text="  • R = Rozšířené podání" style="-fx-font-family: monospace;"/>
+
+                        <Label text="OKEC:" style="-fx-font-weight: bold;"/>
+                        <Label text="  • Klasifikace ekonomických činností" style="-fx-font-family: monospace;"/>
+                        <Label text="  • Výchozí: 620100 = Programátorské činnosti" style="-fx-font-family: monospace;"/>
+                        <Label text="  • Seznam kódů: https://www.czso.cz/csu/czso/klasifikace_ekonomickych_cinnosti_cz_nace" wrapText="true" style="-fx-font-size: 10px; -fx-text-fill: #1976d2;"/>
+                    </VBox>
+                </TitledPane>
+            </VBox>
+        </TitledPane>
+
+        <!-- DPHKH1 Specific Section -->
+        <TitledPane text="Kontrolní hlášení (DPHKH1)" expanded="true" collapsible="false">
+            <GridPane hgap="10" vgap="10">
+                <padding>
+                    <Insets bottom="10" left="10" right="10" top="10"/>
+                </padding>
+
+                <Label text="ID datové schránky" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="idDatsField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <Label text="Výchozí odběratel" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <HBox spacing="6" alignment="CENTER_LEFT" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                    <ComboBox fx:id="odberatelCombo" promptText="(vyberte výchozího odběratele)" HBox.hgrow="ALWAYS">
+                        <tooltip><Tooltip text="Vybraný odběratel se předvyplní při novém podání"/></tooltip>
+                    </ComboBox>
+                    <Button text="✎" onAction="#onEditOdberatele"
+                            style="-fx-font-size: 18px; -fx-padding: 2 8; -fx-background-color: #e0e0e0;">
+                        <tooltip><Tooltip text="Spravovat seznam odběratelů"/></tooltip>
+                    </Button>
+                </HBox>
+
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150" prefWidth="150"/>
+                    <ColumnConstraints minWidth="150" prefWidth="150" hgrow="ALWAYS"/>
+                    <ColumnConstraints minWidth="120" prefWidth="120"/>
+                    <ColumnConstraints minWidth="200" prefWidth="200" hgrow="ALWAYS"/>
+                </columnConstraints>
+            </GridPane>
+        </TitledPane>
+
+        <!-- VAT Settings -->
+        <TitledPane text="Nastavení DPH" expanded="true" collapsible="false">
+            <GridPane hgap="10" vgap="10">
+                <padding>
+                    <Insets bottom="10" left="10" right="10" top="10"/>
+                </padding>
+
+                <Label text="Výchozí sazba DPH (%)" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="defaultVatRateField" prefWidth="80" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+
+                <columnConstraints>
+                    <ColumnConstraints minWidth="150" prefWidth="150"/>
+                    <ColumnConstraints minWidth="100" prefWidth="100"/>
+                </columnConstraints>
+            </GridPane>
+        </TitledPane>
+
+        <!-- XSD Schema Settings -->
+        <TitledPane text="Validace XML proti XSD schématům" expanded="false" collapsible="true">
+            <VBox spacing="15">
+                <padding>
+                    <Insets bottom="10" left="10" right="10" top="10"/>
+                </padding>
+
+                <VBox spacing="5" style="-fx-background-color: #e3f2fd; -fx-padding: 10; -fx-background-radius: 5;">
+                    <Label text="Automatická validace" style="-fx-font-weight: bold; -fx-text-fill: #1565c0;"/>
+                    <Label text="Aplikace automaticky stahuje a cachuje oficiální XSD schémata z webu MF ČR při každém spuštění. Cache slouží jako záloha pro offline použití." wrapText="true" style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+                </VBox>
+
+                <GridPane hgap="10" vgap="10">
+                    <padding>
+                        <Insets bottom="10" left="10" right="10" top="10"/>
+                    </padding>
+
+                    <Label text="DPHDP3 XSD URL:" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="dphdp3SchemaUrlField" GridPane.columnIndex="0" GridPane.rowIndex="1" GridPane.columnSpan="2"/>
+
+                    <Label text="DPHDP3 Info URL:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                    <TextField fx:id="dphdp3InfoUrlField" GridPane.columnIndex="0" GridPane.rowIndex="3" GridPane.columnSpan="2"/>
+
+                    <HBox spacing="10" GridPane.columnIndex="0" GridPane.rowIndex="4" GridPane.columnSpan="2">
+                        <Button text="Aktualizovat DPHDP3 schéma" onAction="#onUpdateDphdp3Schema" style="-fx-background-color: #1976d2; -fx-text-fill: white;"/>
+                        <Label fx:id="dphdp3SchemaStatusLabel" style="-fx-text-fill: #666;"/>
+                    </HBox>
+
+                    <Label text="DPHKH1 XSD URL:" GridPane.columnIndex="0" GridPane.rowIndex="5" style="-fx-font-weight: bold;"/>
+                    <TextField fx:id="dphkh1SchemaUrlField" GridPane.columnIndex="0" GridPane.rowIndex="6" GridPane.columnSpan="2"/>
+
+                    <Label text="DPHKH1 Info URL:" GridPane.columnIndex="0" GridPane.rowIndex="7"/>
+                    <TextField fx:id="dphkh1InfoUrlField" GridPane.columnIndex="0" GridPane.rowIndex="8" GridPane.columnSpan="2"/>
+
+                    <HBox spacing="10" GridPane.columnIndex="0" GridPane.rowIndex="9" GridPane.columnSpan="2">
+                        <Button text="Aktualizovat DPHKH1 schéma" onAction="#onUpdateDphkh1Schema" style="-fx-background-color: #1976d2; -fx-text-fill: white;"/>
+                        <Label fx:id="dphkh1SchemaStatusLabel" style="-fx-text-fill: #666;"/>
+                    </HBox>
+
+                    <HBox spacing="10" GridPane.columnIndex="0" GridPane.rowIndex="10" GridPane.columnSpan="2">
+                        <Button text="Smazat cache schémat" onAction="#onClearSchemaCache"/>
+                        <Label fx:id="schemaCacheStatusLabel" style="-fx-text-fill: #666;"/>
+                    </HBox>
+
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="600" prefWidth="600" hgrow="ALWAYS"/>
+                    </columnConstraints>
+                </GridPane>
+            </VBox>
+        </TitledPane>
+
+        <!-- XML Templates Section -->
+        <TitledPane text="XML Šablony" expanded="false" collapsible="true">
+            <VBox spacing="15">
+                <padding>
+                    <Insets bottom="10" left="10" right="10" top="10"/>
+                </padding>
+
+                <VBox spacing="5" style="-fx-background-color: #fff3e0; -fx-padding: 10; -fx-background-radius: 5;">
+                    <Label text="Úpravy na vlastní nebezpečí" style="-fx-font-weight: bold; -fx-text-fill: #e65100;"/>
+                    <Label text="Změny v šablonách se automaticky projeví při generování XML souborů. Upravujte pouze pokud rozumíte struktuře XML pro finanční správu." wrapText="true" style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+                </VBox>
+
+                <TabPane fx:id="templatesTabPane">
+                    <Tab text="DPHDP3 (Daňové přiznání)" closable="false">
+                        <VBox spacing="10">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                            <TextArea fx:id="dphdp3TemplateArea" prefHeight="300"
+                                      style="-fx-font-family: monospace; -fx-font-size: 11px;"
+                                      wrapText="true"/>
+                            <HBox spacing="10">
+                                <Button text="Validovat" onAction="#onValidateDphdp3"
+                                        style="-fx-background-color: #1976d2; -fx-text-fill: white;"/>
+                                <Button text="Obnovit výchozí" onAction="#onResetDphdp3"/>
+                                <Label fx:id="dphdp3ValidationLabel"/>
+                            </HBox>
+                        </VBox>
+                    </Tab>
+                    <Tab text="DPHKH1 (Kontrolní hlášení)" closable="false">
+                        <VBox spacing="10">
+                            <padding>
+                                <Insets top="10" right="10" bottom="10" left="10"/>
+                            </padding>
+                            <TextArea fx:id="dphkh1TemplateArea" prefHeight="300"
+                                      style="-fx-font-family: monospace; -fx-font-size: 11px;"
+                                      wrapText="true"/>
+                            <HBox spacing="10">
+                                <Button text="Validovat" onAction="#onValidateDphkh1"
+                                        style="-fx-background-color: #1976d2; -fx-text-fill: white;"/>
+                                <Button text="Obnovit výchozí" onAction="#onResetDphkh1"/>
+                                <Label fx:id="dphkh1ValidationLabel"/>
+                            </HBox>
+                        </VBox>
+                    </Tab>
+                </TabPane>
+
+                <!-- Placeholder Reference -->
+                <TitledPane text="Dostupné placeholdery" expanded="false" collapsible="true">
+                    <VBox spacing="5">
+                        <padding>
+                            <Insets bottom="10" left="10" right="10" top="10"/>
+                        </padding>
+                        <Label text="Osobní údaje:" style="-fx-font-weight: bold;"/>
+                        <Label text="{{DIC}}, {{JMENO}}, {{PRIJMENI}}, {{TITUL}}, {{EMAIL}}, {{C_TELEF}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+                        <Label text="Adresa:" style="-fx-font-weight: bold;"/>
+                        <Label text="{{ULICE}}, {{C_POP}}, {{C_ORIENT}}, {{NAZ_OBCE}}, {{PSC}}, {{STAT}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+                        <Label text="Finanční úřad:" style="-fx-font-weight: bold;"/>
+                        <Label text="{{C_UFO}}, {{C_PRACUFO}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+                        <Label text="Nastavení dokumentu:" style="-fx-font-weight: bold;"/>
+                        <Label text="{{C_OKEC}}, {{TYP_PLATCE}}, {{TRANS}}, {{DAPDPH_FORMA}}, {{KHDPH_FORMA}}, {{ID_DATS}}, {{DIC_ODB}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+                        <Label text="Data podání:" style="-fx-font-weight: bold;"/>
+                        <Label text="{{ROK}}, {{MESIC}}, {{D_PODDP}}, {{DPPD}}, {{C_EVID_DD}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+
+                        <Label text="DPHDP3 Veta1 - Výstupy (uskutečněná plnění):" style="-fx-font-weight: bold;"/>
+                        <Label text="{{OBRAT_23}}, {{DAN_23}}, {{OBRAT_5}}, {{DAN_5}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+                        <Label text="{{P_SL23_E}}, {{DAN_PSL23_E}}, {{P_SL5_E}}, {{DAN_PSL5_E}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+                        <Label text="{{REZ_PREN23}}, {{DAN_RPREN23}}, {{REZ_PREN5}}, {{DAN_RPREN5}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+
+                        <Label text="DPHDP3 Veta2 - Ostatní plnění:" style="-fx-font-weight: bold;"/>
+                        <Label text="{{PLN_SLUZBY}}, {{PLN_REZ_PREN}}, {{PLN_ZASLANI}}, {{PLN_OST}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+
+                        <Label text="DPHDP3 Veta4 - Odpočty (vstupy/náklady):" style="-fx-font-weight: bold;"/>
+                        <Label text="{{ODP_PLN23}}, {{ODP_TUZ23_NAR}}, {{ODP_PLN5}}, {{ODP_TUZ5_NAR}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+                        <Label text="{{NAR_ZDP23}}, {{OD_ZDP23}}, {{NAR_ZDP5}}, {{OD_ZDP5}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+                        <Label text="{{ODP_SUM_KR}}, {{ODP_SUM_NAR}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+
+                        <Label text="DPHDP3 Veta6 - Daňová povinnost:" style="-fx-font-weight: bold;"/>
+                        <Label text="{{DANO}}, {{DANO_NO}}, {{DANO_DA}}, {{DAN_ZOCELK}}, {{ODP_ZOCELK}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+
+                        <Label text="DPHKH1 - Kontrolní hlášení:" style="-fx-font-weight: bold;"/>
+                        <Label text="{{ZAKLAD_DANE_21}}, {{DAN_21}}, {{ZAKLAD_DANE_12}}, {{DAN_12}}, {{KOD_REZIM_PL}}, {{ZDPH_44}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+
+                        <Label text="Podmínky (pro volitelná pole):" style="-fx-font-weight: bold;"/>
+                        <Label text="{{#IF_C_ORIENT}}...{{/IF_C_ORIENT}}, {{#IF_ID_DATS}}...{{/IF_ID_DATS}}, {{#IF_DIC_ODB}}...{{/IF_DIC_ODB}}" style="-fx-font-family: monospace; -fx-font-size: 11px;"/>
+                    </VBox>
+                </TitledPane>
+            </VBox>
+        </TitledPane>
+
+        <!-- Validation Errors -->
+        <VBox fx:id="validationErrorsBox" spacing="5"/>
+
+        <!-- Status and Buttons -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button text="Uložit nastavení" onAction="#onSaveClick" style="-fx-background-color: #1976d2; -fx-text-fill: white;"/>
+            <Button text="Obnovit" onAction="#onResetClick"/>
+            <Label fx:id="statusLabel"/>
+        </HBox>
+
+        <Label text="* Povinné pole" style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+    </VBox>
+</ScrollPane>

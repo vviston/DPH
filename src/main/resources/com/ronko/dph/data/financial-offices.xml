@@ -1,0 +1,581 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Číselník finančních úřadů České republiky
+  Zdroj: Finanční správa ČR (financnisprava.gov.cz)
+  Platnost: od 1.1.2020
+
+  Struktura:
+  - c_ufo: Kód finančního úřadu (451-464, 13)
+  - c_pracufo: Kód územního pracoviště (20XX-33XX, 4000)
+-->
+<financialOffices>
+    <!-- Finanční úřad pro hlavní město Prahu -->
+    <office>
+        <code>451</code>
+        <name>Finanční úřad pro hlavní město Prahu</name>
+        <region>Praha</region>
+        <workplaces>
+            <workplace>
+                <code>2001</code>
+                <name>Praha 1</name>
+                <okec>500</okec>
+            </workplace>
+            <workplace>
+                <code>2002</code>
+                <name>Praha 2</name>
+                <okec>500</okec>
+            </workplace>
+            <workplace>
+                <code>2003</code>
+                <name>Praha 3</name>
+                <okec>500</okec>
+            </workplace>
+            <workplace>
+                <code>2004</code>
+                <name>Praha 4</name>
+                <okec>500</okec>
+            </workplace>
+            <workplace>
+                <code>2005</code>
+                <name>Praha 5</name>
+                <okec>500</okec>
+            </workplace>
+            <workplace>
+                <code>2006</code>
+                <name>Praha 6</name>
+                <okec>500</okec>
+            </workplace>
+            <workplace>
+                <code>2007</code>
+                <name>Praha 7</name>
+                <okec>500</okec>
+            </workplace>
+            <workplace>
+                <code>2008</code>
+                <name>Praha 8</name>
+                <okec>500</okec>
+            </workplace>
+            <workplace>
+                <code>2009</code>
+                <name>Praha 9</name>
+                <okec>500</okec>
+            </workplace>
+            <workplace>
+                <code>2010</code>
+                <name>Praha 10</name>
+                <okec>500</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Středočeský kraj -->
+    <office>
+        <code>452</code>
+        <name>Finanční úřad pro Středočeský kraj</name>
+        <region>Středočeský</region>
+        <workplaces>
+            <workplace>
+                <code>2101</code>
+                <name>Benešov</name>
+                <okec>532053</okec>
+            </workplace>
+            <workplace>
+                <code>2102</code>
+                <name>Beroun</name>
+                <okec>532061</okec>
+            </workplace>
+            <workplace>
+                <code>2103</code>
+                <name>Kladno</name>
+                <okec>532100</okec>
+            </workplace>
+            <workplace>
+                <code>2104</code>
+                <name>Kolín</name>
+                <okec>532118</okec>
+            </workplace>
+            <workplace>
+                <code>2105</code>
+                <name>Kutná Hora</name>
+                <okec>532126</okec>
+            </workplace>
+            <workplace>
+                <code>2106</code>
+                <name>Mělník</name>
+                <okec>532134</okec>
+            </workplace>
+            <workplace>
+                <code>2107</code>
+                <name>Mladá Boleslav</name>
+                <okec>532142</okec>
+            </workplace>
+            <workplace>
+                <code>2108</code>
+                <name>Nymburk</name>
+                <okec>532151</okec>
+            </workplace>
+            <workplace>
+                <code>2109</code>
+                <name>Praha-východ</name>
+                <okec>532169</okec>
+            </workplace>
+            <workplace>
+                <code>2110</code>
+                <name>Praha-západ</name>
+                <okec>532177</okec>
+            </workplace>
+            <workplace>
+                <code>2111</code>
+                <name>Příbram</name>
+                <okec>532185</okec>
+            </workplace>
+            <workplace>
+                <code>2112</code>
+                <name>Rakovník</name>
+                <okec>532193</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Jihočeský kraj -->
+    <office>
+        <code>453</code>
+        <name>Finanční úřad pro Jihočeský kraj</name>
+        <region>Jihočeský</region>
+        <workplaces>
+            <workplace>
+                <code>2201</code>
+                <name>České Budějovice</name>
+                <okec>620100</okec>
+            </workplace>
+            <workplace>
+                <code>2202</code>
+                <name>Český Krumlov</name>
+                <okec>606111</okec>
+            </workplace>
+            <workplace>
+                <code>2203</code>
+                <name>Jindřichův Hradec</name>
+                <okec>606120</okec>
+            </workplace>
+            <workplace>
+                <code>2204</code>
+                <name>Písek</name>
+                <okec>606138</okec>
+            </workplace>
+            <workplace>
+                <code>2205</code>
+                <name>Prachatice</name>
+                <okec>606146</okec>
+            </workplace>
+            <workplace>
+                <code>2206</code>
+                <name>Strakonice</name>
+                <okec>606154</okec>
+            </workplace>
+            <workplace>
+                <code>2207</code>
+                <name>Tábor</name>
+                <okec>606162</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Plzeňský kraj -->
+    <office>
+        <code>454</code>
+        <name>Finanční úřad pro Plzeňský kraj</name>
+        <region>Plzeňský</region>
+        <workplaces>
+            <workplace>
+                <code>2301</code>
+                <name>Plzeň-město</name>
+                <okec>554791</okec>
+            </workplace>
+            <workplace>
+                <code>2302</code>
+                <name>Domažlice</name>
+                <okec>554707</okec>
+            </workplace>
+            <workplace>
+                <code>2303</code>
+                <name>Klatovy</name>
+                <okec>554715</okec>
+            </workplace>
+            <workplace>
+                <code>2304</code>
+                <name>Plzeň-jih</name>
+                <okec>554740</okec>
+            </workplace>
+            <workplace>
+                <code>2305</code>
+                <name>Plzeň-sever</name>
+                <okec>554766</okec>
+            </workplace>
+            <workplace>
+                <code>2306</code>
+                <name>Rokycany</name>
+                <okec>554774</okec>
+            </workplace>
+            <workplace>
+                <code>2307</code>
+                <name>Tachov</name>
+                <okec>554782</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Karlovarský kraj -->
+    <office>
+        <code>455</code>
+        <name>Finanční úřad pro Karlovarský kraj</name>
+        <region>Karlovarský</region>
+        <workplaces>
+            <workplace>
+                <code>2401</code>
+                <name>Karlovy Vary</name>
+                <okec>554413</okec>
+            </workplace>
+            <workplace>
+                <code>2402</code>
+                <name>Cheb</name>
+                <okec>554405</okec>
+            </workplace>
+            <workplace>
+                <code>2403</code>
+                <name>Sokolov</name>
+                <okec>554421</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Ústecký kraj -->
+    <office>
+        <code>456</code>
+        <name>Finanční úřad pro Ústecký kraj</name>
+        <region>Ústecký</region>
+        <workplaces>
+            <workplace>
+                <code>2501</code>
+                <name>Ústí nad Labem</name>
+                <okec>567442</okec>
+            </workplace>
+            <workplace>
+                <code>2502</code>
+                <name>Děčín</name>
+                <okec>567027</okec>
+            </workplace>
+            <workplace>
+                <code>2503</code>
+                <name>Chomutov</name>
+                <okec>567051</okec>
+            </workplace>
+            <workplace>
+                <code>2504</code>
+                <name>Litoměřice</name>
+                <okec>567078</okec>
+            </workplace>
+            <workplace>
+                <code>2505</code>
+                <name>Louny</name>
+                <okec>567094</okec>
+            </workplace>
+            <workplace>
+                <code>2506</code>
+                <name>Most</name>
+                <okec>567116</okec>
+            </workplace>
+            <workplace>
+                <code>2507</code>
+                <name>Teplice</name>
+                <okec>567141</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Liberecký kraj -->
+    <office>
+        <code>457</code>
+        <name>Finanční úřad pro Liberecký kraj</name>
+        <region>Liberecký</region>
+        <workplaces>
+            <workplace>
+                <code>2601</code>
+                <name>Liberec</name>
+                <okec>563889</okec>
+            </workplace>
+            <workplace>
+                <code>2602</code>
+                <name>Česká Lípa</name>
+                <okec>563862</okec>
+            </workplace>
+            <workplace>
+                <code>2603</code>
+                <name>Jablonec nad Nisou</name>
+                <okec>563871</okec>
+            </workplace>
+            <workplace>
+                <code>2604</code>
+                <name>Semily</name>
+                <okec>563901</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Královéhradecký kraj -->
+    <office>
+        <code>458</code>
+        <name>Finanční úřad pro Královéhradecký kraj</name>
+        <region>Královéhradecký</region>
+        <workplaces>
+            <workplace>
+                <code>2701</code>
+                <name>Hradec Králové</name>
+                <okec>569810</okec>
+            </workplace>
+            <workplace>
+                <code>2702</code>
+                <name>Jičín</name>
+                <okec>569828</okec>
+            </workplace>
+            <workplace>
+                <code>2703</code>
+                <name>Náchod</name>
+                <okec>569836</okec>
+            </workplace>
+            <workplace>
+                <code>2704</code>
+                <name>Rychnov nad Kněžnou</name>
+                <okec>569844</okec>
+            </workplace>
+            <workplace>
+                <code>2705</code>
+                <name>Trutnov</name>
+                <okec>569852</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Pardubický kraj -->
+    <office>
+        <code>459</code>
+        <name>Finanční úřad pro Pardubický kraj</name>
+        <region>Pardubický</region>
+        <workplaces>
+            <workplace>
+                <code>2801</code>
+                <name>Pardubice</name>
+                <okec>577006</okec>
+            </workplace>
+            <workplace>
+                <code>2802</code>
+                <name>Chrudim</name>
+                <okec>576972</okec>
+            </workplace>
+            <workplace>
+                <code>2803</code>
+                <name>Svitavy</name>
+                <okec>577014</okec>
+            </workplace>
+            <workplace>
+                <code>2804</code>
+                <name>Ústí nad Orlicí</name>
+                <okec>577022</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Kraj Vysočina -->
+    <office>
+        <code>460</code>
+        <name>Finanční úřad pro Kraj Vysočina</name>
+        <region>Vysočina</region>
+        <workplaces>
+            <workplace>
+                <code>2901</code>
+                <name>Jihlava</name>
+                <okec>586846</okec>
+            </workplace>
+            <workplace>
+                <code>2902</code>
+                <name>Havlíčkův Brod</name>
+                <okec>586820</okec>
+            </workplace>
+            <workplace>
+                <code>2903</code>
+                <name>Pelhřimov</name>
+                <okec>586854</okec>
+            </workplace>
+            <workplace>
+                <code>2904</code>
+                <name>Třebíč</name>
+                <okec>586871</okec>
+            </workplace>
+            <workplace>
+                <code>2905</code>
+                <name>Žďár nad Sázavou</name>
+                <okec>586889</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Jihomoravský kraj -->
+    <office>
+        <code>461</code>
+        <name>Finanční úřad pro Jihomoravský kraj</name>
+        <region>Jihomoravský</region>
+        <workplaces>
+            <workplace>
+                <code>3001</code>
+                <name>Brno-město</name>
+                <okec>582786</okec>
+            </workplace>
+            <workplace>
+                <code>3002</code>
+                <name>Blansko</name>
+                <okec>581372</okec>
+            </workplace>
+            <workplace>
+                <code>3003</code>
+                <name>Brno-venkov</name>
+                <okec>581411</okec>
+            </workplace>
+            <workplace>
+                <code>3004</code>
+                <name>Břeclav</name>
+                <okec>581429</okec>
+            </workplace>
+            <workplace>
+                <code>3005</code>
+                <name>Hodonín</name>
+                <okec>581437</okec>
+            </workplace>
+            <workplace>
+                <code>3006</code>
+                <name>Vyškov</name>
+                <okec>581453</okec>
+            </workplace>
+            <workplace>
+                <code>3007</code>
+                <name>Znojmo</name>
+                <okec>581461</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Olomoucký kraj -->
+    <office>
+        <code>462</code>
+        <name>Finanční úřad pro Olomoucký kraj</name>
+        <region>Olomoucký</region>
+        <workplaces>
+            <workplace>
+                <code>3101</code>
+                <name>Olomouc</name>
+                <okec>500496</okec>
+            </workplace>
+            <workplace>
+                <code>3102</code>
+                <name>Jeseník</name>
+                <okec>591017</okec>
+            </workplace>
+            <workplace>
+                <code>3103</code>
+                <name>Prostějov</name>
+                <okec>591025</okec>
+            </workplace>
+            <workplace>
+                <code>3104</code>
+                <name>Přerov</name>
+                <okec>591033</okec>
+            </workplace>
+            <workplace>
+                <code>3105</code>
+                <name>Šumperk</name>
+                <okec>591041</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Moravskoslezský kraj -->
+    <office>
+        <code>463</code>
+        <name>Finanční úřad pro Moravskoslezský kraj</name>
+        <region>Moravskoslezský</region>
+        <workplaces>
+            <workplace>
+                <code>3201</code>
+                <name>Ostrava</name>
+                <okec>598003</okec>
+            </workplace>
+            <workplace>
+                <code>3202</code>
+                <name>Bruntál</name>
+                <okec>597449</okec>
+            </workplace>
+            <workplace>
+                <code>3203</code>
+                <name>Frýdek-Místek</name>
+                <okec>597465</okec>
+            </workplace>
+            <workplace>
+                <code>3204</code>
+                <name>Karviná</name>
+                <okec>597473</okec>
+            </workplace>
+            <workplace>
+                <code>3205</code>
+                <name>Nový Jičín</name>
+                <okec>597481</okec>
+            </workplace>
+            <workplace>
+                <code>3206</code>
+                <name>Opava</name>
+                <okec>597499</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Finanční úřad pro Zlínský kraj -->
+    <office>
+        <code>464</code>
+        <name>Finanční úřad pro Zlínský kraj</name>
+        <region>Zlínský</region>
+        <workplaces>
+            <workplace>
+                <code>3301</code>
+                <name>Zlín</name>
+                <okec>592005</okec>
+            </workplace>
+            <workplace>
+                <code>3302</code>
+                <name>Kroměříž</name>
+                <okec>591971</okec>
+            </workplace>
+            <workplace>
+                <code>3303</code>
+                <name>Uherské Hradiště</name>
+                <okec>591998</okec>
+            </workplace>
+            <workplace>
+                <code>3304</code>
+                <name>Vsetín</name>
+                <okec>592013</okec>
+            </workplace>
+        </workplaces>
+    </office>
+
+    <!-- Specializovaný finanční úřad -->
+    <office>
+        <code>13</code>
+        <name>Specializovaný finanční úřad</name>
+        <region>Celá ČR</region>
+        <workplaces>
+            <workplace>
+                <code>4000</code>
+                <name>Specializovaný finanční úřad</name>
+                <okec>500</okec>
+            </workplace>
+        </workplaces>
+    </office>
+</financialOffices>
