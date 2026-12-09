@@ -1,5 +1,6 @@
 package com.ronko.dph.service;
 
+import com.ronko.dph.model.CostItem;
 import com.ronko.dph.model.DphSubmission;
 import com.ronko.dph.model.UserSettings;
 import com.ronko.dph.model.ValidationResult;
@@ -16,6 +17,7 @@ import java.io.StringReader;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.regex.Matcher;
@@ -71,6 +73,9 @@ public class XmlTemplateEngine {
 
             // DPHKH1 VetaA5 - souhrn výstupů
             "A5_DAN1", "A5_DAN2", "A5_DAN3", "A5_ZAKL_DANE1", "A5_ZAKL_DANE2", "A5_ZAKL_DANE3",
+
+            // DPHKH1 VetaB2 - jednotlivá přijatá plnění nad 10 000 Kč (odpočet)
+            "VETAB2_ROWS",
 
             // DPHKH1 VetaB3 - souhrn vstupů/odpočtů
             "B3_DAN1", "B3_DAN2", "B3_DAN3", "B3_ZAKL_DANE1", "B3_ZAKL_DANE2", "B3_ZAKL_DANE3",
@@ -142,21 +147,62 @@ public class XmlTemplateEngine {
         }
         context.put("C_EVID_DD", invoiceNumber);
 
-        // Calculated values based on submission
-        BigDecimal taxBase = submission.getTotalTaxBase();
-        BigDecimal vat = submission.getTotalVat();
+        // Output (výstupy) from the invoice ONLY. Daňové přiznání (DP) rounds to whole
+        // crowns; kontrolní hlášení (KH) keeps exact haléře (2 desetinná místa).
+        BigDecimal outputBaseExact = scale2(submission.calculateTaxBase());
+        BigDecimal outputVatExact = scale2(submission.calculateVat());
+        BigDecimal outputBase = roundToInt(outputBaseExact);
+        BigDecimal outputVat = roundToInt(outputVatExact);
+
+        // Input deductions (náklady). Přijatá plnění nad 10 000 Kč vč. DPH jdou do KH
+        // jednotlivě (VetaB2 s DIČ dodavatele), ostatní do souhrnu VetaB3. Do přiznání
+        // (Veta4) i do VetaC pln23/pln5 jde ODPOČET ZE VŠECH nákladů dohromady.
+        BigDecimal allBase21 = BigDecimal.ZERO, allVat21 = BigDecimal.ZERO;
+        BigDecimal allBase12 = BigDecimal.ZERO, allVat12 = BigDecimal.ZERO;
+        BigDecimal smallBase21 = BigDecimal.ZERO, smallVat21 = BigDecimal.ZERO;
+        BigDecimal smallBase12 = BigDecimal.ZERO, smallVat12 = BigDecimal.ZERO;
+        List<CostItem> b2Items = new ArrayList<>();
+        if (submission.isIncludeCosts()) {
+            for (CostItem item : submission.getCostItems()) {
+                BigDecimal base = item.calculateTaxBase();
+                BigDecimal vat = item.calculateVat();
+                boolean reduced = item.getVatRate() == 12;
+                if (reduced) {
+                    allBase12 = allBase12.add(base);
+                    allVat12 = allVat12.add(vat);
+                } else {
+                    allBase21 = allBase21.add(base);
+                    allVat21 = allVat21.add(vat);
+                }
+                if (item.isOverB2Threshold()) {
+                    b2Items.add(item);
+                } else if (reduced) {
+                    smallBase12 = smallBase12.add(base);
+                    smallVat12 = smallVat12.add(vat);
+                } else {
+                    smallBase21 = smallBase21.add(base);
+                    smallVat21 = smallVat21.add(vat);
+                }
+            }
+        }
+        // Whole-crown deduction totals for the DP (Veta4 / Veta6).
+        BigDecimal dpBase21 = roundToInt(allBase21);
+        BigDecimal dpVat21 = roundToInt(allVat21);
+        BigDecimal dpBase12 = roundToInt(allBase12);
+        BigDecimal dpVat12 = roundToInt(allVat12);
+        BigDecimal deductionTotal = dpVat21.add(dpVat12);
 
         // DPHDP3 Veta1 - výstupy podle sazby (MUST BE INTEGERS)
         if (submission.getVatRate() == 21) {
-            context.put("OBRAT_23", formatInteger(taxBase));
-            context.put("DAN_23", formatInteger(vat));
+            context.put("OBRAT_23", formatInteger(outputBase));
+            context.put("DAN_23", formatInteger(outputVat));
             context.put("OBRAT_5", "0");
             context.put("DAN_5", "0");
         } else if (submission.getVatRate() == 12) {
             context.put("OBRAT_23", "0");
             context.put("DAN_23", "0");
-            context.put("OBRAT_5", formatInteger(taxBase));
-            context.put("DAN_5", formatInteger(vat));
+            context.put("OBRAT_5", formatInteger(outputBase));
+            context.put("DAN_5", formatInteger(outputVat));
         } else {
             context.put("OBRAT_23", "0");
             context.put("DAN_23", "0");
@@ -184,41 +230,47 @@ public class XmlTemplateEngine {
         context.put("PLN_ZASLANI", "0.0");
         context.put("PLN_OST", "0.0");
 
-        // DPHDP3 Veta4 - odpočty/náklady (default 0)
-        context.put("ODP_PLN23", "0.0");
-        context.put("ODP_TUZ23_NAR", "0.0");
-        context.put("ODP_PLN5", "0.0");
-        context.put("ODP_TUZ5_NAR", "0.0");
-        context.put("NAR_ZDP23", "0.0");
-        context.put("OD_ZDP23", "0.0");
-        context.put("NAR_ZDP5", "0.0");
-        context.put("OD_ZDP5", "0.0");
+        // DPHDP3 Veta4 - odpočty/náklady (všechna přijatá plnění, MUST BE INTEGERS)
+        context.put("ODP_PLN23", formatInteger(dpBase21));
+        context.put("ODP_TUZ23_NAR", formatInteger(dpVat21));
+        context.put("ODP_PLN5", formatInteger(dpBase12));
+        context.put("ODP_TUZ5_NAR", formatInteger(dpVat12));
+        context.put("NAR_ZDP23", "0");
+        context.put("OD_ZDP23", "0");
+        context.put("NAR_ZDP5", "0");
+        context.put("OD_ZDP5", "0");
         context.put("ODP_SUM_KR", "0");
-        context.put("ODP_SUM_NAR", "0.0");
+        context.put("ODP_SUM_NAR", formatInteger(deductionTotal));
 
         // DPHDP3 Veta6 - výpočet daňové povinnosti (MUST BE INTEGERS)
+        BigDecimal rozdil = outputVat.subtract(deductionTotal);
         context.put("DANO", "0");
-        context.put("DANO_NO", "0");
-        context.put("DANO_DA", formatInteger(vat));
-        context.put("DAN_ZOCELK", formatInteger(vat));
-        context.put("ODP_ZOCELK", "0");
-
-        // DPHKH1 VetaA4 - jednotlivé faktury (MUST BE INTEGERS)
-        if (submission.getVatRate() == 21) {
-            context.put("ZAKLAD_DANE_21", formatInteger(taxBase));
-            context.put("DAN_21", formatInteger(vat));
-            context.put("ZAKLAD_DANE_12", "0");
-            context.put("DAN_12", "0");
-        } else if (submission.getVatRate() == 12) {
-            context.put("ZAKLAD_DANE_21", "0");
-            context.put("DAN_21", "0");
-            context.put("ZAKLAD_DANE_12", formatInteger(taxBase));
-            context.put("DAN_12", formatInteger(vat));
+        context.put("DAN_ZOCELK", formatInteger(outputVat));
+        context.put("ODP_ZOCELK", formatInteger(deductionTotal));
+        if (rozdil.signum() >= 0) {
+            context.put("DANO_DA", formatInteger(rozdil));
+            context.put("DANO_NO", "0");
         } else {
-            context.put("ZAKLAD_DANE_21", "0");
-            context.put("DAN_21", "0");
-            context.put("ZAKLAD_DANE_12", "0");
-            context.put("DAN_12", "0");
+            context.put("DANO_DA", "0");
+            context.put("DANO_NO", formatInteger(rozdil.abs()));
+        }
+
+        // DPHKH1 VetaA4 - jednotlivá faktura na výstupu (invoice-only, přesné haléře)
+        if (submission.getVatRate() == 21) {
+            context.put("ZAKLAD_DANE_21", formatDecimal(outputBaseExact));
+            context.put("DAN_21", formatDecimal(outputVatExact));
+            context.put("ZAKLAD_DANE_12", "0.0");
+            context.put("DAN_12", "0.0");
+        } else if (submission.getVatRate() == 12) {
+            context.put("ZAKLAD_DANE_21", "0.0");
+            context.put("DAN_21", "0.0");
+            context.put("ZAKLAD_DANE_12", formatDecimal(outputBaseExact));
+            context.put("DAN_12", formatDecimal(outputVatExact));
+        } else {
+            context.put("ZAKLAD_DANE_21", "0.0");
+            context.put("DAN_21", "0.0");
+            context.put("ZAKLAD_DANE_12", "0.0");
+            context.put("DAN_12", "0.0");
         }
         context.put("KOD_REZIM_PL", "0");
         context.put("ZDPH_44", "N");
@@ -231,35 +283,39 @@ public class XmlTemplateEngine {
         context.put("A5_ZAKL_DANE2", "0.0");
         context.put("A5_ZAKL_DANE3", "0.0");
 
-        // DPHKH1 VetaB3 - souhrn vstupů/odpočtů (default 0)
-        context.put("B3_DAN1", "0.0");
-        context.put("B3_DAN2", "0.0");
+        // DPHKH1 VetaB2 - jednotlivá přijatá plnění nad 10 000 Kč vč. DPH (přesné haléře)
+        context.put("VETAB2_ROWS", buildVetaB2Rows(b2Items, submission.getTaxDate()));
+
+        // DPHKH1 VetaB3 - souhrn přijatých plnění do 10 000 Kč (přesné haléře)
+        context.put("B3_DAN1", formatDecimal(smallVat21));
+        context.put("B3_DAN2", formatDecimal(smallVat12));
         context.put("B3_DAN3", "0.0");
-        context.put("B3_ZAKL_DANE1", "0.0");
-        context.put("B3_ZAKL_DANE2", "0.0");
+        context.put("B3_ZAKL_DANE1", formatDecimal(smallBase21));
+        context.put("B3_ZAKL_DANE2", formatDecimal(smallBase12));
         context.put("B3_ZAKL_DANE3", "0.0");
 
-        // DPHKH1 VetaC - kontrolní součty (MUST BE INTEGERS)
+        // DPHKH1 VetaC - kontrolní součty (přesné haléře, kontrola na DP)
         context.put("CELK_ZD_A2", "0");
         if (submission.getVatRate() == 21) {
-            context.put("C_OBRAT23", formatInteger(taxBase));
-            context.put("C_OBRAT5", "0");
+            context.put("C_OBRAT23", formatDecimal(outputBaseExact));
+            context.put("C_OBRAT5", "0.0");
         } else if (submission.getVatRate() == 12) {
-            context.put("C_OBRAT23", "0");
-            context.put("C_OBRAT5", formatInteger(taxBase));
+            context.put("C_OBRAT23", "0.0");
+            context.put("C_OBRAT5", formatDecimal(outputBaseExact));
         } else {
-            context.put("C_OBRAT23", "0");
-            context.put("C_OBRAT5", "0");
+            context.put("C_OBRAT23", "0.0");
+            context.put("C_OBRAT5", "0.0");
         }
-        context.put("C_PLN23", "0.0");
-        context.put("C_PLN5", "0.0");
+        // Input (odpočet) bases ze VŠECH nákladů - kontrolní řádky na DP ř. 40 / 41
+        context.put("C_PLN23", formatDecimal(allBase21));
+        context.put("C_PLN5", formatDecimal(allBase12));
         context.put("C_PLN_REZ_PREN", "0");
         context.put("C_REZ_PREN23", "0");
         context.put("C_REZ_PREN5", "0");
 
         // Legacy aliases (MUST BE INTEGERS)
-        context.put("CELKOVA_DAN", formatInteger(vat));
-        context.put("CELKOVY_ZAKLAD", formatInteger(taxBase));
+        context.put("CELKOVA_DAN", context.get("DANO_DA"));
+        context.put("CELKOVY_ZAKLAD", formatInteger(outputBase));
 
         return context;
     }
@@ -438,5 +494,86 @@ public class XmlTemplateEngine {
             return "0";
         }
         return value.setScale(0, RoundingMode.HALF_UP).toString();
+    }
+
+    /**
+     * Round a BigDecimal to whole crowns (Kč). All figures are rounded before
+     * summing so the form's internal sums stay consistent (e.g. odp_sum_nar must
+     * equal odp_tuz23_nar + odp_tuz5_nar, and dan = round(base * sazba)).
+     */
+    private BigDecimal roundToInt(BigDecimal value) {
+        if (value == null) {
+            return BigDecimal.ZERO;
+        }
+        return value.setScale(0, RoundingMode.HALF_UP);
+    }
+
+    private BigDecimal scale2(BigDecimal value) {
+        if (value == null) {
+            return BigDecimal.ZERO;
+        }
+        return value.setScale(2, RoundingMode.HALF_UP);
+    }
+
+    /**
+     * Build the individual DPHKH1 VetaB2 rows for received supplies over 10 000 Kč
+     * (value incl. VAT). Each such invoice must be reported individually with the
+     * supplier's DIČ so the tax office can pair it against the supplier's output.
+     * Amounts keep exact haléře (2 decimals) to match the counterparty's records.
+     */
+    private String buildVetaB2Rows(List<CostItem> items, LocalDate fallbackDppd) {
+        if (items == null || items.isEmpty()) {
+            return "";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < items.size(); i++) {
+            CostItem item = items.get(i);
+            BigDecimal base = scale2(item.calculateTaxBase());
+            BigDecimal vat = scale2(item.calculateVat());
+            String zakl1 = "0.0", dan1 = "0.0", zakl2 = "0.0", dan2 = "0.0";
+            if (item.getVatRate() == 12) {
+                zakl2 = formatDecimal(base);
+                dan2 = formatDecimal(vat);
+            } else {
+                zakl1 = formatDecimal(base);
+                dan1 = formatDecimal(vat);
+            }
+            LocalDate dppd = item.getDppd() != null ? item.getDppd() : fallbackDppd;
+            String dppdStr = dppd != null ? dppd.format(DATE_FORMAT) : "";
+            if (i > 0) {
+                sb.append("\n    ");
+            }
+            sb.append("<VetaB2 c_evid_dd=\"").append(xmlAttr(item.getEvidencniCislo()))
+              .append("\" dan1=\"").append(dan1)
+              .append("\" dan2=\"").append(dan2)
+              .append("\" dic_dod=\"").append(xmlAttr(numericDic(item.getDodavatelDic())))
+              .append("\" dppd=\"").append(dppdStr)
+              .append("\" pomer=\"N\" zakl_dane1=\"").append(zakl1)
+              .append("\" zakl_dane2=\"").append(zakl2)
+              .append("\" zdph_44=\"N\"/>");
+        }
+        return sb.toString();
+    }
+
+    /**
+     * V oddílu B2 kontrolního hlášení se DIČ dodavatele uvádí jako "pouze číselná
+     * část" – bez předpony státu (např. "CZ"), mezer a pomlček. Portál jinak hlásí,
+     * že hodnota neodpovídá textové reprezentaci čísla.
+     */
+    private String numericDic(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value.replaceAll("\\D", "");
+    }
+
+    private String xmlAttr(String value) {
+        if (value == null) {
+            return "";
+        }
+        return value.replace("&", "&amp;")
+                .replace("<", "&lt;")
+                .replace(">", "&gt;")
+                .replace("\"", "&quot;");
     }
 }
