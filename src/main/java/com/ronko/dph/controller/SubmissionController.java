@@ -38,6 +38,9 @@ public class SubmissionController {
     @FXML private TextField costDescriptionField;
     @FXML private TextField costAmountField;
     @FXML private ComboBox<Integer> costVatRateCombo;
+    @FXML private TextField costDodavatelDicField;
+    @FXML private TextField costEvidencniCisloField;
+    @FXML private DatePicker costDppdPicker;
 
     // Cost items table
     @FXML private TableView<CostItem> costItemsTable;
@@ -46,6 +49,8 @@ public class SubmissionController {
     @FXML private TableColumn<CostItem, String> costVatRateColumn;
     @FXML private TableColumn<CostItem, String> costTaxBaseColumn;
     @FXML private TableColumn<CostItem, String> costVatColumn;
+    @FXML private TableColumn<CostItem, String> costDodavatelColumn;
+    @FXML private TableColumn<CostItem, String> costEvidencniColumn;
     @FXML private TableColumn<CostItem, Void> costActionColumn;
 
     // Calculated values display
@@ -145,6 +150,12 @@ public class SubmissionController {
         costVatColumn.setCellValueFactory(data ->
                 new SimpleStringProperty(formatAmount(data.getValue().calculateVat())));
 
+        costDodavatelColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(nullSafe(data.getValue().getDodavatelDic())));
+
+        costEvidencniColumn.setCellValueFactory(data ->
+                new SimpleStringProperty(nullSafe(data.getValue().getEvidencniCislo())));
+
         // Add delete button column
         costActionColumn.setCellFactory(col -> new TableCell<>() {
             private final Button deleteBtn = new Button("X");
@@ -182,18 +193,41 @@ public class SubmissionController {
                 return;
             }
 
-            CostItem item = new CostItem(description, amount, vatRate);
+            String dodavatelDic = costDodavatelDicField.getText().trim();
+            String evidencniCislo = costEvidencniCisloField.getText().trim();
+            LocalDate dppd = costDppdPicker.getValue();
+
+            // U přijatých plnění nad 10 000 Kč vč. DPH jsou údaje pro oddíl B2 povinné
+            if (amount.compareTo(CostItem.B2_THRESHOLD) > 0
+                    && (dodavatelDic.isEmpty() || evidencniCislo.isEmpty() || dppd == null)) {
+                statusLabel.setText("Náklad nad 10 000 Kč vyžaduje DIČ dodavatele, evidenční číslo dokladu a DPPD (oddíl B2 KH).");
+                statusLabel.setStyle("-fx-text-fill: #f44336;");
+                return;
+            }
+
+            CostItem item = new CostItem(description, amount, vatRate,
+                    dodavatelDic.isEmpty() ? null : dodavatelDic,
+                    evidencniCislo.isEmpty() ? null : evidencniCislo,
+                    dppd);
             costItemsList.add(item);
             submission.addCostItem(item);
 
             // Clear input fields
             costDescriptionField.clear();
             costAmountField.clear();
+            costDodavatelDicField.clear();
+            costEvidencniCisloField.clear();
+            costDppdPicker.setValue(null);
+            statusLabel.setText("");
 
             recalculate();
         } catch (NumberFormatException e) {
             // Invalid amount, ignore
         }
+    }
+
+    private String nullSafe(String value) {
+        return value != null ? value : "";
     }
 
 

@@ -5,6 +5,7 @@
     <VetaP{{#IF_C_ORIENT}} c_orient="{{C_ORIENT}}"{{/IF_C_ORIENT}} c_pop="{{C_POP}}" c_pracufo="{{C_PRACUFO}}" c_ufo="{{C_UFO}}" dic="{{DIC}}" c_telef="{{C_TELEF}}" email="{{EMAIL}}"{{#IF_ID_DATS}} id_dats="{{ID_DATS}}"{{/IF_ID_DATS}} naz_obce="{{NAZ_OBCE}}" psc="{{PSC}}" stat="{{STAT}}" ulice="{{ULICE}}" jmeno="{{JMENO}}" prijmeni="{{PRIJMENI}}" titul="{{TITUL}}" typ_ds="F"/>
     <VetaA4 c_evid_dd="{{C_EVID_DD}}" dan1="{{DAN_21}}" dan2="{{DAN_12}}"{{#IF_DIC_ODB}} dic_odb="{{DIC_ODB}}"{{/IF_DIC_ODB}} dppd="{{DPPD}}" kod_rezim_pl="{{KOD_REZIM_PL}}" zakl_dane1="{{ZAKLAD_DANE_21}}" zakl_dane2="{{ZAKLAD_DANE_12}}" zdph_44="{{ZDPH_44}}"/>
     <VetaA5 dan1="{{A5_DAN1}}" dan2="{{A5_DAN2}}" dan3="{{A5_DAN3}}" zakl_dane1="{{A5_ZAKL_DANE1}}" zakl_dane2="{{A5_ZAKL_DANE2}}" zakl_dane3="{{A5_ZAKL_DANE3}}"/>
+    {{VETAB2_ROWS}}
     <VetaB3 dan1="{{B3_DAN1}}" dan2="{{B3_DAN2}}" dan3="{{B3_DAN3}}" zakl_dane1="{{B3_ZAKL_DANE1}}" zakl_dane2="{{B3_ZAKL_DANE2}}" zakl_dane3="{{B3_ZAKL_DANE3}}"/>
     <VetaC celk_zd_a2="{{CELK_ZD_A2}}" obrat23="{{C_OBRAT23}}" obrat5="{{C_OBRAT5}}" pln23="{{C_PLN23}}" pln5="{{C_PLN5}}" pln_rez_pren="{{C_PLN_REZ_PREN}}" rez_pren23="{{C_REZ_PREN23}}" rez_pren5="{{C_REZ_PREN5}}"/>
   </DPHKH1>

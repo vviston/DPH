@@ -102,15 +102,26 @@
                         <Button text="Přidat" onAction="#onAddCostItem" style="-fx-background-color: #4caf50; -fx-text-fill: white;"/>
                     </HBox>
 
+                    <!-- Údaje pro oddíl B2 KH (povinné u přijatých plnění nad 10 000 Kč vč. DPH) -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="costDodavatelDicField" promptText="DIČ dodavatele" prefWidth="140"/>
+                        <TextField fx:id="costEvidencniCisloField" promptText="Evid. číslo dokladu" prefWidth="160"/>
+                        <DatePicker fx:id="costDppdPicker" promptText="DPPD" prefWidth="140"/>
+                    </HBox>
+                    <Label text="DIČ dodavatele, evid. číslo dokladu a DPPD jsou povinné u přijatých plnění nad 10 000 Kč vč. DPH (oddíl B2 KH)."
+                           style="-fx-font-size: 11px; -fx-text-fill: #666;"/>
+
                     <!-- Cost items table -->
                     <TableView fx:id="costItemsTable" prefHeight="150">
                         <columns>
-                            <TableColumn fx:id="costDescColumn" text="Popis" prefWidth="200"/>
-                            <TableColumn fx:id="costAmountColumn" text="Částka s DPH" prefWidth="120"/>
-                            <TableColumn fx:id="costVatRateColumn" text="DPH %" prefWidth="60"/>
-                            <TableColumn fx:id="costTaxBaseColumn" text="Základ" prefWidth="100"/>
+                            <TableColumn fx:id="costDescColumn" text="Popis" prefWidth="160"/>
+                            <TableColumn fx:id="costAmountColumn" text="Částka s DPH" prefWidth="110"/>
+                            <TableColumn fx:id="costVatRateColumn" text="DPH %" prefWidth="55"/>
+                            <TableColumn fx:id="costTaxBaseColumn" text="Základ" prefWidth="90"/>
                             <TableColumn fx:id="costVatColumn" text="DPH" prefWidth="80"/>
-                            <TableColumn fx:id="costActionColumn" text="" prefWidth="60"/>
+                            <TableColumn fx:id="costDodavatelColumn" text="DIČ dod." prefWidth="100"/>
+                            <TableColumn fx:id="costEvidencniColumn" text="Evid. číslo" prefWidth="110"/>
+                            <TableColumn fx:id="costActionColumn" text="" prefWidth="50"/>
                         </columns>
                     </TableView>
 
